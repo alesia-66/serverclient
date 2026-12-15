@@ -4,6 +4,9 @@ import socket
 HOST = "0.0.0.0"   # локальный адрес — только этот компьютер
 PORT = 65432         # порт, на котором сервер "слушает"
 
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+s.settimeout(3)  # максимум 3 секунды на подключение
+
 # 1. Создаём потоковый сокет
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
     # 2. Привязываем сокет к адресу и порту
@@ -24,3 +27,4 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
                 break
             print(f"Получено: {data.decode('utf-8')}")
             conn.sendall(data)          # отправляем те же данные обратно
+print("Сервер остановлен")

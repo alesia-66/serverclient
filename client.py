@@ -1,6 +1,6 @@
 import socket
 #TCP - клиент "эхо-клиент" отправляет на сервер все, что созд пользователь
-HOST = "127.0.0.12"#адрес сервера
+HOST = "192.168.1.42"#адрес сервера
 PORT = 65432 #порт сервера
 #создаем потоковый сокет
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as client:
